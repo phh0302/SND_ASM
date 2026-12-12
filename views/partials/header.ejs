@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Tree Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Inter:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Question 2: Header with 2 pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand <%= active === 'shop' ? 'active' : '' %>">Tree Shop</a>
+      <nav>
+        <a href="/" class="<%= active === 'shop' ? 'active' : '' %>">TreeShop</a>
+        <a href="/about" class="<%= active === 'about' ? 'active' : '' %>">About me</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">

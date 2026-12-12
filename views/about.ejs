@@ -1,0 +1,23 @@
+<%- include('partials/header', { title, active }) %>
+
+<section class="about">
+  <% if (typeof notFound !== 'undefined' && notFound) { %>
+    <h1 class="page-title">Page not found</h1>
+    <p>The page you are looking for does not exist. <a href="/">Back to Tree Shop</a></p>
+  <% } else { %>
+    <h1 class="page-title">About me</h1>
+    <div class="about-card">
+      <div class="avatar">🌿</div>
+      <div>
+        <h2>Ha Pham</h2>
+        <p class="muted">Full Stack Web Developer</p>
+        <p>Tree Shop is a small web app built with <strong>Express</strong>, <strong>EJS</strong> and <strong>MongoDB</strong>.
+           You can add trees with a name, description and image, view every tree in the shop,
+           edit or delete them.</p>
+        <p class="muted">Address: Số 8, Tôn Thất Thuyết, Cầu Giấy, Hà Nội</p>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

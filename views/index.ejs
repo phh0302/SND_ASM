@@ -1,0 +1,90 @@
+<%- include('partials/header', { title, active }) %>
+
+<section class="form-section">
+  <div class="preview">
+    <img id="previewImg" src="<%= form.image || '' %>" alt="Preview" class="<%= form.image ? '' : 'hidden' %>">
+    <div id="previewEmpty" class="preview-empty <%= form.image ? 'hidden' : '' %>">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>No image</span>
+    </div>
+  </div>
+
+  <form id="treeForm" class="tree-form" novalidate
+        action="<%= editing ? '/edit/' + editing._id : '/add' %>"
+        method="POST" enctype="multipart/form-data">
+    <h1 class="page-title"><%= editing ? 'Edit Tree' : 'Tree Shop' %></h1>
+
+    <label for="treename">Tree Name</label>
+    <input type="text" id="treename" name="treename" placeholder="Phong lan"
+           value="<%= form.treename || '' %>" class="<%= errors.treename ? 'invalid' : '' %>">
+    <small class="error" data-for="treename"><%= errors.treename || '' %></small>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3"
+              placeholder="Nhắc đến ý nghĩa của hoa phong lan..."
+              class="<%= errors.description ? 'invalid' : '' %>"><%= form.description || '' %></textarea>
+    <small class="error" data-for="description"><%= errors.description || '' %></small>
+
+    <label for="imageName">Image</label>
+    <div class="file-row">
+      <input type="text" id="imageName" placeholder="D:\image\phonglan.png" readonly
+             value="<%= form.image ? form.image.split('/').pop() : '' %>">
+      <button type="button" id="browseBtn" class="btn btn-light">Browse</button>
+      <input type="file" id="image" name="image" accept="image/*" hidden>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-add"><%= editing ? 'Update' : 'Add' %></button>
+      <% if (editing) { %>
+        <a href="/" class="btn btn-reset">Cancel</a>
+      <% } else { %>
+        <button type="reset" class="btn btn-reset">Reset</button>
+      <% } %>
+    </div>
+  </form>
+</section>
+
+<section class="table-section">
+  <table class="tree-table">
+    <thead>
+      <tr>
+        <th class="col-id">Id</th>
+        <th class="col-name">Name</th>
+        <th class="col-img">Image</th>
+        <th>Description</th>
+        <th class="col-act"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (trees.length === 0) { %>
+        <tr><td colspan="5" class="empty">No trees yet. Add the first one above 🌱</td></tr>
+      <% } %>
+      <% trees.forEach((tree, i) => { %>
+        <tr class="<%= editing && String(editing._id) === String(tree._id) ? 'editing' : '' %>">
+          <td class="col-id"><%= i + 1 %></td>
+          <td class="col-name"><%= tree.treename %></td>
+          <td class="col-img">
+            <% if (tree.image) { %>
+              <img src="<%= tree.image %>" alt="<%= tree.treename %>" class="thumb">
+            <% } else { %>
+              <div class="thumb thumb-empty">—</div>
+            <% } %>
+          </td>
+          <td class="col-desc"><%= tree.description %></td>
+          <td class="col-act">
+            <a href="/?edit=<%= tree._id %>" class="icon-btn" title="Edit">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            </a>
+            <form action="/delete/<%= tree._id %>" method="POST" class="inline delete-form">
+              <button type="submit" class="icon-btn" title="Delete">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('partials/footer') %>
